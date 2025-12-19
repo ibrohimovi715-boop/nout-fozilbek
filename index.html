@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greentech | Ultimate Tech Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --g1:#00c853; --g2:#64dd17; --dark:#062a1a; --light:#f1fff6;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:linear-gradient(120deg,var(--light),#e6ffee)}
+
+/* HEADER */
+header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:50px 20px;text-align:center}
+.logo{width:120px;height:120px;border-radius:50%;background:#fff;margin:0 auto 15px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.logo img{width:80px}
+header h1{font-size:52px;letter-spacing:4px}
+header p{opacity:.9}
+
+/* NAV */
+nav{background:#fff;max-width:1100px;margin:-30px auto 30px;border-radius:40px;display:flex;justify-content:space-between;align-items:center;padding:15px 25px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+nav a{text-decoration:none;color:var(--dark);font-weight:600}
+.cart{background:var(--g1);color:#fff;padding:8px 16px;border-radius:25px}
+
+/* HERO */
+.hero{max-width:1200px;margin:auto;padding:40px 20px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.hero h2{font-size:42px;color:var(--dark)}
+.hero p{margin:15px 0;opacity:.8}
+.hero button{padding:14px 28px;border:none;border-radius:30px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.hero img{width:100%;border-radius:30px;box-shadow:0 25px 60px rgba(0,0,0,.2)}
+
+/* SEARCH */
+.search{max-width:600px;margin:20px auto;text-align:center}
+.search input{width:100%;padding:14px 22px;border-radius:30px;border:2px solid var(--g1);font-size:16px}
+
+/* PRODUCTS */
+.container{max-width:1200px;margin:auto;padding:20px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,.12);transition:.4s}
+.card:hover{transform:translateY(-12px)}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:18px}
+.badge{background:var(--g1);color:#fff;display:inline-block;padding:6px 14px;border-radius:20px;font-size:12px;margin:10px 0}
+.card h3{color:var(--dark)}
+.price{font-size:18px;font-weight:700;margin:10px 0}
+.actions{display:flex;justify-content:space-between;align-items:center}
+.buy{padding:10px 20px;border:none;border-radius:25px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;cursor:pointer}
+
+/* FOOTER */
+footer{background:var(--dark);color:#c9f7df;text-align:center;padding:40px;margin-top:60px}
+
+/* MODAL */
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}
+.modal-content{background:#fff;padding:30px;border-radius:20px;text-align:center;width:90%;max-width:400px}
+.modal-content button{margin-top:15px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo"><img src="https://i.pinimg.com/1200x/25/07/f7/2507f72decba2ee3334cb3b378ddc8e2.jpg"></div>
+<h1>GREENTECH</h1>
+<p>Ultimate Tech • Premium Quality</p>
+</header>
+
+<nav>
+<div>
+<a href="#">Bosh sahifa</a> |
+<a href="#">Mahsulotlar</a> |
+<a href="#">Aloqa</a>
+</div>
+<div class="cart">🛒 Savat: <span id="count">0</span></div>
+</nav>
+
+<section class="hero">
+<div>
+<h2>Kelajak texnologiyasi bugun</h2>
+<p>Eng so‘nggi noutbuklar va kompyuterlar faqat Greentech’da</p>
+<button onclick="scrollToProducts()">Mahsulotlarni ko‘rish</button>
+</div>
+<img src="https://i.pinimg.com/736x/82/5c/32/825c32fa930d2524d3365ddf4e75890e.jpg">
+</section>
+
+<div class="search">
+<input type="text" placeholder="Mahsulot qidirish...">
+</div>
+
+<div class="container" id="products">
+<div class="products">
+
+<div class="card">
+<img src="https://i.pinimg.com/1200x/05/71/a1/0571a140c8f2c73d60ad88ffd4a2bbb4.jpg">
+<span class="badge">NEW</span>
+<h3>Laptop Pro X</h3>
+<div class="price">$1200</div>
+<div class="actions"><button class="buy" onclick="addToCart()">Sotib olish</button></div>
+</div>
+
+<div class="card">
+<img src="https://i.pinimg.com/1200x/82/e2/bd/82e2bd6dca1e2dcc65fecaa3dbebed22.jpg">
+<span class="badge">GAMING</span>
+<h3>Gaming Beast RTX</h3>
+<div class="price">$1500</div>
+<div class="actions"><button class="buy" onclick="addToCart()">Sotib olish</button></div>
+</div>
+
+<div class="card">
+<img src="https://i.pinimg.com/1200x/f4/ef/56/f4ef56ed4193cefbfb4165f3d710e8b5.jpg">
+<span class="badge">ECO</span>
+<h3>EcoBook Air</h3>
+<div class="price">$900</div>
+<div class="actions"><button class="buy" onclick="addToCart()">Sotib olish</button></div>
+</div>
+
+<div class="card">
+<img src="https://i.pinimg.com/736x/25/69/3e/25693eec50b41764070e3ba9eca159e5.jpg">
+<span class="badge">OFFICE</span>
+<h3>Office PC Max</h3>
+<div class="price">$780</div>
+<div class="actions"><button class="buy" onclick="addToCart()">Sotib olish</button></div>
+</div>
+
+<div class="card">
+<img src="https://i.pinimg.com/1200x/58/e2/c5/58e2c53b7d79153693024543b3461154.jpg">
+<span class="badge">MINI</span>
+<h3>Mini PC Cube</h3>
+<div class="price">$650</div>
+<div class="actions"><button class="buy" onclick="addToCart()">Sotib olish</button></div>
+</div>
+
+<div class="card">
+<img src="https://i.pinimg.com/736x/00/86/77/0086772ebc18c31f9569ed5b830247ec.jpg">
+<span class="badge">STUDENT</span>
+<h3>Student Note</h3>
+<div class="price">$550</div>
+<div class="actions"><button class="buy" onclick="addToCart()">Sotib olish</button></div>
+</div>
+
+<div class="card">
+<img src="https://i.pinimg.com/1200x/fc/31/3a/fc313a629763fdd3c4fd0162a69d1f1b.jpg">
+<span class="badge">PRO</span>
+<h3>Workstation Z</h3>
+<div class="price">$1800</div>
+<div class="actions"><button class="buy" onclick="addToCart()">Sotib olish</button></div>
+</div>
+
+<div class="card">
+<img src="https://i.pinimg.com/1200x/e3/08/27/e308276018dc93f5ecc3d13f2d9672f8.jpg">
+<span class="badge">ULTRA</span>
+<h3>Ultra Gaming X</h3>
+<div class="price">$2200</div>
+<div class="actions"><button class="buy" onclick="addToCart()">Sotib olish</button></div>
+</div>
+
+<div class="card">
+<img src="https://i.pinimg.com/736x/29/57/fb/2957fbc024eb058519e63c3cb41270a7.jpg">
+<span class="badge">ALL-IN-ONE</span>
+<h3>All-in-One Green</h3>
+<div class="price">$1100</div>
+<div class="actions"><button class="buy" onclick="addToCart()">Sotib olish</button></div>
+</div>
+
+
+
+</div>
+</div>
+
+<footer>
+<p>© 2025 Greentech • 10/10 Professional Web</p>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<h3>Mahsulot savatga qo‘shildi ✅</h3>
+<button onclick="closeModal()" class="buy">OK</button>
+</div>
+</div>
+
+<script>
+let count=0;
+function addToCart(){count++;document.getElementById('count').innerText=count;document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function scrollToProducts(){document.getElementById('products').scrollIntoView({behavior:'smooth'})}
+</script>
+
+</body>
+</html>
+
